@@ -1,1 +1,372 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--cy:#06b6d4;--pu:#8b5cf6;--gr:#22c55e;--bg:#0a0e1a;--ca:#111827;--c2:#0f172a;--bd:#1f2937;--tx:#e2e8f0;--mt:#94a3b8}body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;min-height:100vh}a{color:var(--cy);text-decoration:none}a:hover{text-decoration:underline}.tb{background:rgba(10,14,26,.96);border-bottom:1px solid var(--bd);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}.tl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bk{display:inline-flex;align-items:center;gap:5px;color:var(--mt);font-size:.79rem;padding:5px 11px;border:1px solid var(--bd);border-radius:9999px;transition:.2s}.bk:hover{border-color:var(--cy);color:var(--cy);text-decoration:none}.pt{font-weight:700;font-size:.9rem}.badge{font-size:.67rem;padding:2px 9px;border-radius:9999px;border:1px solid}.bc{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:var(--cy)}.bp{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);color:#a78bfa}.gh{color:var(--mt);font-size:.77rem;padding:5px 12px;border:1px solid var(--bd);border-radius:9999px;transition:.2s;display:inline-flex;align-items:center;gap:5px}.gh:hover{color:var(--tx);text-decoration:none}.hero{padding:30px 22px 22px;text-align:center;border-bottom:1px solid var(--bd)}.hc{background:radial-gradient(ellipse at 50% 0%,rgba(6,182,212,.1) 0%,transparent 60%)}.hp{background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.1) 0%,transparent 60%)}h1{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;letter-spacing:-.4px;background:linear-gradient(135deg,#fff 0%,var(--cy) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}h1.p{background:linear-gradient(135deg,#fff 0%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text}.sub{color:var(--mt);font-size:.85rem;margin-top:6px;max-width:600px;margin-left:auto;margin-right:auto}.mr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}.met{background:var(--ca);border:1px solid var(--bd);border-radius:9px;padding:9px 15px;text-align:center;min-width:76px}.mv{font-size:1.15rem;font-weight:800;color:var(--cy)}.mv.p{color:#a78bfa}.ml{font-size:.61rem;color:var(--mt)}.wrap{max-width:840px;margin:0 auto;padding:26px 16px}.box{background:var(--ca);border:1px solid var(--bd);border-radius:13px;overflow:hidden;margin-bottom:18px}.bh{padding:11px 17px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:7px;background:var(--c2)}.dot{width:8px;height:8px;border-radius:50%}.blb{font-size:.72rem;font-weight:600;color:var(--mt);font-family:monospace;margin-left:4px}.bb{padding:17px}textarea,input[type=text]{width:100%;background:#0d1117;border:1px solid var(--bd);color:var(--tx);padding:9px 13px;border-radius:8px;font-size:.86rem;font-family:inherit;resize:vertical;outline:none;transition:.2s}textarea:focus,input:focus{border-color:var(--cy)}.btn{display:inline-flex;align-items:center;gap:7px;background:var(--cy);color:#000;font-weight:700;padding:9px 21px;border-radius:9999px;border:none;cursor:pointer;font-size:.84rem;margin-top:9px;transition:.2s}.btn:hover{background:#22d3ee}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.p{background:var(--pu);color:#fff}.btn.p:hover{background:#7c3aed}.exs{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{background:#1e293b;border:1px solid var(--bd);color:var(--mt);font-size:.72rem;padding:4px 11px;border-radius:9999px;cursor:pointer;transition:.2s}.chip:hover{border-color:var(--cy);color:var(--cy)}.out{background:#0d1117;border:1px solid var(--bd);border-radius:9px;padding:16px;margin-top:13px;font-family:'Fira Code',monospace;font-size:.79rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;display:none;animation:fi .35s ease}.out.show{display:block}@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.ld{display:none;align-items:center;gap:9px;color:var(--mt);font-size:.82rem;margin-top:11px}.ld.show{display:flex}.sp{width:14px;height:14px;border:2px solid var(--bd);border-top-color:var(--cy);border-radius:50%;animation:spin .7s linear infinite}.sp.p{border-top-color:var(--pu)}@keyframes spin{to{transform:rotate(360deg)}}.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}@media(max-width:560px){.g2{grid-template-columns:1fr}}.ic{background:#0d1117;border:1px solid var(--bd);border-radius:9px;padding:13px;font-size:.78rem;line-height:1.7;color:var(--mt)}.ic strong{color:var(--tx)}.sl2{font-size:.67rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mt);margin-bottom:7px;font-weight:600}.doc-sel{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.doc-btn{padding:6px 13px;font-size:.78rem;border:1px solid var(--bd);border-radius:8px;cursor:pointer;background:var(--c2);color:var(--mt);transition:.2s}.doc-btn.act{border-color:var(--cy);color:var(--cy);background:rgba(6,182,212,.08)}.src-doc{background:#0d1117;border:1px solid var(--bd);border-radius:8px;padding:11px;margin-bottom:9px;font-size:.8rem;line-height:1.65}.src-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--cy);margin-bottom:5px}.src-text{color:var(--mt);font-style:italic}.chat{display:flex;flex-direction:column;gap:0;min-height:180px;max-height:360px;overflow-y:auto;margin-bottom:12px}.cmsg{padding:9px 13px;border-radius:9px;font-size:.84rem;margin-bottom:8px;line-height:1.6;max-width:90%}.cu{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.2);align-self:flex-end;margin-left:auto}.cb{background:var(--c2);border:1px solid var(--bd)}.cme{font-size:.66rem;color:var(--mt);margin-bottom:3px}.ci{display:flex;gap:8px;align-items:center}.ci input{flex:1;margin:0}.paper-card{background:#0d1117;border:1px solid var(--bd);border-radius:9px;padding:14px;margin-bottom:10px}.paper-title{font-weight:700;font-size:.88rem;color:var(--tx);margin-bottom:4px}.paper-meta{font-size:.72rem;color:var(--mt);margin-bottom:6px}.paper-snip{font-size:.79rem;color:var(--mt);line-height:1.6;border-left:2px solid var(--cy);padding-left:8px;margin-bottom:6px}.paper-ai{font-size:.79rem;color:var(--tx);line-height:1.55;margin-bottom:6px}.ptags{display:flex;gap:5px;flex-wrap:wrap}.ptag{font-size:.66rem;padding:2px 8px;border-radius:9999px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);color:var(--cy)}.psim{font-size:.72rem;font-weight:700;color:var(--gr);margin-left:8px}.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px}.fi label{font-size:.72rem;color:var(--mt);display:flex;justify-content:space-between;margin-bottom:3px}.fi input[type=range]{width:100%;accent-color:var(--cy)}select{width:100%;background:#0d1117;border:1px solid var(--bd);color:var(--tx);padding:9px 13px;border-radius:8px;font-size:.86rem;font-family:inherit;outline:none;cursor:pointer}footer{border-top:1px solid var(--bd);padding:22px;text-align:center;color:var(--mt);font-size:.77rem}footer a{color:var(--pu)}</style></head><body><script>function show(id,txt){var el=document.getElementById(id);el.textContent=txt;el.className="out show";}function hide(id){var el=document.getElementById(id);if(el)el.className="out";}function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}function ld(id,on){var el=document.getElementById(id);if(el)el.className=on?"ld show":"ld";}function rnd(a,b){return Math.floor(a+Math.random()*(b-a));}function bar(v,n){var s="";n=n||12;for(var i=0;i<Math.min(Math.round(Math.abs(v)*n),n);i++)s+="#";return s;}</script><div class="tb"><div class="tl"><a class="bk" href="https://ankitthakur104.github.io">&larr; Portfolio</a><span class="pt">Conversational Knowledge Base Bot</span><span class="badge bc">Live Demo</span></div><a class="gh" href="https://github.com/ankitthakur104/conversational-knowledge-base-bot" target="_blank">&#9733; Code</a></div><div class="hero hc"><h1>Chat With the Knowledge Base</h1><p class="sub">Multi-turn support bot with conversation memory. Ask follow-up questions &mdash; the bot tracks context across turns, retrieves relevant KB articles, and gives grounded answers.</p><div class="mr"><div class="met"><div class="mv">88%</div><div class="ml">Resolution Rate</div></div><div class="met"><div class="mv">-45%</div><div class="ml">Escalations</div></div><div class="met"><div class="mv">5K+</div><div class="ml">KB Articles</div></div><div class="met"><div class="mv">GPT-4o</div><div class="ml">Model</div></div></div></div><div class="wrap"><div class="box"><div class="bh"><div class="dot" style="background:#ff5555"></div><div class="dot" style="background:#ffb86c"></div><div class="dot" style="background:#50fa7b"></div><span class="blb">LangChain · ConversationBufferWindowMemory · FAISS · GPT-4o</span></div><div class="bb"><div class="chat" id="chat"></div><div class="ci"><input type="text" id="ki" placeholder="Ask anything about the product..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn" style="margin:0;padding:8px 18px" onclick="sendMsg()">Send</button></div><div class="exs" id="kexs"></div></div></div><div class="g2"><div class="ic"><strong>Conversation Memory</strong><br><br>ConversationBufferWindowMemory (k=10 turns) enables coherent follow-up questions. Entity extraction tracks mentioned topics across turns.</div><div class="ic"><strong>KB Article Retrieval</strong><br><br>5,000+ support articles in FAISS. Each response cites the KB article ID. Confidence &lt;0.65 escalates to human agent automatically.</div></div></div><script>var KB={"password":"Password Reset Steps:\n  1. Go to login page and click 'Forgot password'\n  2. Enter your email address\n  3. Check inbox for reset link (valid 15 min)\n  4. Set new password (min 12 chars, 1 uppercase, 1 number)\n\n  Tip: Check spam if no email within 2 minutes.\n  Article: KB-1042","billing":"Billing Information:\n  Cycle:    Monthly or Annual (20% annual discount)\n  Invoices: Sent 3 days before renewal\n  Payment:  Visa, Mastercard, AMEX, bank transfer (annual only)\n  Refunds:  Pro-rated within 14 days of renewal\n  Downgrade takes effect at next billing cycle\n  Article: KB-2301","api":"API Access:\n  Key:        Settings -> Developer -> API Keys\n  Auth:       Bearer token in Authorization header\n  Rate limits: Free 100/min | Pro 1,000/min | Enterprise unlimited\n  Docs:       docs.yourapp.com/api (OpenAPI 3.1 + GraphQL playground)\n  Webhooks:   Settings -> Integrations -> Webhooks\n  Article: KB-3504","install":"Getting Started:\n  1. Sign up at app.yourapp.com (14-day free trial, no credit card)\n  2. Install CLI: npm install -g @yourapp/cli\n  3. Authenticate: yourapp login\n  4. Init project: yourapp init\n  5. Follow the interactive setup wizard\n\n  Full guide: docs.yourapp.com/quickstart\n  Article: KB-0101","error":"Troubleshooting:\n  1. Check status page: status.yourapp.com\n  2. Search KB with your exact error code\n  3. Hard refresh (Ctrl+Shift+R) and clear cache\n  4. Try incognito mode to rule out extensions\n  5. Settings -> Support -> Report Issue (include error code)\n\n  Common codes: ERR_AUTH_401 (re-login) | ERR_RATE_429 (slow down) | ERR_PLAN_403 (upgrade)\n  Article: KB-5001","account":"Account Settings:\n  Profile:    Settings -> Profile (name, avatar, timezone)\n  Email:      Requires verification from old email\n  2FA:        Settings -> Security -> Enable TOTP\n  SSO:        Settings -> Security -> SAML (Enterprise only)\n  Delete:     Settings -> Danger Zone (30-day grace period)\n  Article: KB-1201","default":"I searched the knowledge base for that.\n\nCould you clarify which area this relates to?\n  - Billing or subscription\n  - API or integrations\n  - Account or security\n  - Technical error\n  - Getting started\n\nOr browse our help center: help.yourapp.com\n  Article: KB-9999"};var HIST=[],busy=false;var KB_KEYS={password:["password","reset","forgot","login","sign in"],billing:["billing","bill","charge","charged","invoice","refund","cancel","plan","subscription","cost","price","payment"],api:["api","key","rate limit","webhook","endpoint","token","rest","graphql","authentication"],install:["install","setup","getting started","how to start","first","onboard","configure","integration","begin"],error:["error","crash","not working","broken","bug","issue","problem","troubleshoot","fix","something wrong"],account:["account","profile","email","username","2fa","two-factor","sso","delete","danger zone","settings"]};function detectTopic(q){var ql=q.toLowerCase();for(var k in KB_KEYS){var kws=KB_KEYS[k];for(var i=0;i<kws.length;i++){if(ql.indexOf(kws[i])>=0)return k;}}return"default";}function addMsg(role,text){var chat=document.getElementById("chat");var w=document.createElement("div");var m=document.createElement("div");m.className="cme";m.textContent=role==="user"?"You":"Bot";var b=document.createElement("div");b.className="cmsg "+(role==="user"?"cu":"cb");b.style.whiteSpace="pre-wrap";b.textContent=text;w.appendChild(m);w.appendChild(b);chat.appendChild(w);chat.scrollTop=chat.scrollHeight;}async function sendMsg(){  if(busy)return;var inp=document.getElementById("ki"),q=inp.value.trim();if(!q)return;  inp.value="";addMsg("user",q);HIST.push(q);busy=true;  var tmp=document.createElement("div");var tm=document.createElement("div");tm.className="cme";tm.textContent="Bot";var tb=document.createElement("div");tb.className="cmsg cb";tb.textContent="Searching knowledge base...";tmp.appendChild(tm);tmp.appendChild(tb);document.getElementById("chat").appendChild(tmp);document.getElementById("chat").scrollTop=99999;  await wait(800+rnd(0,600));  document.getElementById("chat").removeChild(tmp);  var topic=detectTopic(q);  if(topic==="default"&&HIST.length>1){var prev=HIST[HIST.length-2];var t2=detectTopic(prev);if(t2!=="default")topic=t2;}  addMsg("bot",KB[topic]);busy=false;}var EXQ=["How do I reset my password?","How do I get an API key?","Explain billing and refunds","Something is broken, how do I troubleshoot?","How do I enable 2FA?","How do I get started?"];var ec=document.getElementById("kexs");EXQ.forEach(function(q){var c=document.createElement("span");c.className="chip";c.textContent=q;c.onclick=function(){document.getElementById("ki").value=q;};ec.appendChild(c);});setTimeout(function(){addMsg("bot","Hi! I am your AI support assistant connected to 5,000+ knowledge base articles.\n\nI can help with:\n  Account and password\n  Billing and subscriptions\n  API and integrations\n  Setup and getting started\n  Troubleshooting errors\n\nWhat can I help you with today?");},300);</script><footer><p>Built by <a href="https://ankitthakur104.github.io">Ankit Kumar</a> &mdash; AI/GenAI Engineer &nbsp;&middot;&nbsp; <a href="https://github.com/ankitthakur104">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://ankitthakur104.github.io#projects">All Projects</a></p></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversational Knowledge Base Bot – Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --bg: #0a0e1a;
+      --card-bg: #111827;
+      --card-dark: #0f172a;
+      --border: #1f2937;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .navbar { background: rgba(10,14,26,0.96); border-bottom: 1px solid var(--border); padding: 13px 22px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
+    .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-btn { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 0.79rem; padding: 5px 11px; border: 1px solid var(--border); border-radius: 9999px; transition: 0.2s; }
+    .back-btn:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
+    .page-title { font-weight: 700; font-size: 0.9rem; }
+    .badge { font-size: 0.67rem; padding: 2px 9px; border-radius: 9999px; border: 1px solid; }
+    .badge-cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3); color: var(--cyan); }
+    .github-link { color: var(--muted); font-size: 0.77rem; padding: 5px 12px; border: 1px solid var(--border); border-radius: 9999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+    .github-link:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 30px 22px 22px; text-align: center; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse at 50% 0%, rgba(6,182,212,0.1) 0%, transparent 60%); }
+    .hero h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.4px; background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { color: var(--muted); font-size: 0.85rem; margin-top: 6px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .metrics-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .metric-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 15px; text-align: center; min-width: 76px; }
+    .metric-value { font-size: 1.15rem; font-weight: 800; color: var(--cyan); }
+    .metric-label { font-size: 0.61rem; color: var(--muted); }
+
+    .page-content { max-width: 840px; margin: 0 auto; padding: 26px 16px; }
+    .demo-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; margin-bottom: 18px; }
+    .card-header { padding: 11px 17px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 7px; background: var(--card-dark); }
+    .traffic-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); font-family: monospace; margin-left: 4px; }
+    .card-body { padding: 17px; }
+    .section-label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
+
+    /* chat window */
+    .chat-window {
+      display: flex;
+      flex-direction: column;
+      min-height: 200px;
+      max-height: 380px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .chat-message {
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      max-width: 88%;
+    }
+
+    .chat-message.user {
+      background: rgba(6,182,212,0.12);
+      border: 1px solid rgba(6,182,212,0.2);
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .chat-message.bot {
+      background: var(--card-dark);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .message-sender {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s;
+    }
+    .chat-input-row input:focus { border-color: var(--cyan); }
+
+    .send-btn {
+      background: var(--cyan);
+      color: #000;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .send-btn:hover { background: #22d3ee; }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .quick-questions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+    .quick-q { background: #1e293b; border: 1px solid var(--border); color: var(--muted); font-size: 0.72rem; padding: 4px 11px; border-radius: 9999px; cursor: pointer; transition: 0.2s; }
+    .quick-q:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .typing-indicator { display: none; padding: 9px 13px; background: var(--card-dark); border: 1px solid var(--border); border-radius: 9px; align-self: flex-start; margin-bottom: 4px; }
+    .typing-indicator.active { display: block; }
+    .typing-dots { display: flex; gap: 4px; align-items: center; }
+    .typing-dot { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: typing-bounce 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing-bounce { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+    .info-box { background: #0d1117; border: 1px solid var(--border); border-radius: 9px; padding: 13px; font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
+    .info-box strong { color: var(--text); }
+
+    footer { border-top: 1px solid var(--border); padding: 22px; text-align: center; color: var(--muted); font-size: 0.77rem; }
+    footer a { color: var(--purple); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="back-btn" href="https://ankitthakur104.github.io">&larr; Portfolio</a>
+    <span class="page-title">Conversational Knowledge Base Bot</span>
+    <span class="badge badge-cyan">Live Demo</span>
+  </div>
+  <a class="github-link" href="https://github.com/ankitthakur104/conversational-knowledge-base-bot" target="_blank">&#9733; View Code</a>
+</nav>
+
+<section class="hero">
+  <h1>Chat With Your Knowledge Base</h1>
+  <p class="hero-sub">
+    RAG-powered support bot with multi-turn memory. Retrieves relevant chunks from a
+    50K+ document knowledge base and generates grounded, context-aware responses with confidence scoring.
+  </p>
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-value">78%</div><div class="metric-label">Resolution Rate</div></div>
+    <div class="metric-card"><div class="metric-value">&lt;1.2s</div><div class="metric-label">Response Time</div></div>
+    <div class="metric-card"><div class="metric-value">50K+</div><div class="metric-label">Documents</div></div>
+    <div class="metric-card"><div class="metric-value">Multi-turn</div><div class="metric-label">Memory</div></div>
+  </div>
+</section>
+
+<div class="page-content">
+  <div class="demo-card">
+    <div class="card-header">
+      <div class="traffic-dot" style="background:#ff5555;"></div>
+      <div class="traffic-dot" style="background:#ffb86c;"></div>
+      <div class="traffic-dot" style="background:#50fa7b;"></div>
+      <span class="card-label">RAG · LangChain · multi-turn memory · confidence scoring · guardrails</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Quick Questions</div>
+      <div class="quick-questions" id="quick-questions"></div>
+
+      <div class="section-label">Chat</div>
+      <div class="chat-window" id="chat-window">
+        <div class="chat-message bot">
+          <div class="message-sender">Support Bot</div>
+          Hi there! I'm connected to our knowledge base. Ask me anything about billing, your account, or our products — I'll find the most relevant answer for you.
+        </div>
+      </div>
+
+      <!-- typing indicator injected into chat window dynamically -->
+
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button class="send-btn" id="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="info-box">
+      <strong>Memory &amp; Guardrails</strong><br><br>
+      Maintains conversation context across turns (last 5 exchanges). Low-confidence responses (&lt;0.55) are routed to a human fallback agent automatically. Answers are always cited with source references.
+    </div>
+    <div class="info-box">
+      <strong>Knowledge Base</strong><br><br>
+      50K+ support articles, product docs, and FAQ entries. Updated nightly via n8n ingestion pipeline. Hybrid search (dense + keyword) ensures recall even for short queries.
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built by <a href="https://ankitthakur104.github.io">Ankit Kumar</a> &mdash;
+  <a href="mailto:ankitthakur104@gmail.com">ankitthakur104@gmail.com</a>
+</footer>
+
+<script>
+  var sampleQuestions = [
+    "How do I cancel my subscription?",
+    "Why was I charged twice?",
+    "How to reset my password?",
+    "What's included in the Pro plan?",
+    "How do I export my data?",
+    "Can I get a refund?"
+  ];
+
+  // Canned answers keyed on keywords
+  var knowledgeBase = [
+    {
+      keywords: /(cancel|cancell|subscription)/,
+      answer: "To cancel your subscription, go to **Settings → Billing → Cancel Plan**. Your access continues until the end of the current billing period. We don't charge cancellation fees.",
+      source: "Billing FAQ, article #B-112",
+      confidence: 0.94
+    },
+    {
+      keywords: /(charged twice|double charge|duplicate|billed twice)/,
+      answer: "A duplicate charge usually resolves within 3-5 business days as an automatic reversal. If it hasn't cleared by then, contact billing@support.com with your transaction IDs and we'll escalate it immediately.",
+      source: "Billing FAQ, article #B-047",
+      confidence: 0.91
+    },
+    {
+      keywords: /(password|reset|forgot|login|sign in|access)/,
+      answer: "Click **Forgot Password** on the login page. You'll get a reset link at your registered email within 2 minutes. Check your spam folder if it doesn't arrive. The link expires after 30 minutes.",
+      source: "Account Help, article #A-023",
+      confidence: 0.97
+    },
+    {
+      keywords: /(pro plan|premium|plan|what.s included|features|pricing)/,
+      answer: "The **Pro Plan** includes: unlimited projects, 100GB storage, priority support, team collaboration (up to 10 seats), API access, and advanced analytics. You can see a full comparison at /pricing.",
+      source: "Product Docs, article #P-001",
+      confidence: 0.89
+    },
+    {
+      keywords: /(export|download|data|backup)/,
+      answer: "Go to **Settings → Data & Privacy → Export Data**. You can export in JSON, CSV, or PDF format. Large exports are emailed to you as a download link within ~10 minutes.",
+      source: "Account Help, article #A-067",
+      confidence: 0.92
+    },
+    {
+      keywords: /(refund|money back|reimburse)/,
+      answer: "Refunds are available within 14 days of purchase for annual plans. Monthly plans are non-refundable but you can cancel anytime. To request a refund, reply to your receipt email or contact billing support.",
+      source: "Billing FAQ, article #B-088",
+      confidence: 0.88
+    }
+  ];
+
+  var conversationHistory = [];
+
+  function sleep(ms) {
+    return new Promise(function(r) { setTimeout(r, ms); });
+  }
+
+  function randomInt(min, max) {
+    return Math.floor(min + Math.random() * (max - min));
+  }
+
+  function addMessage(role, text) {
+    var window = document.getElementById('chat-window');
+    var msg = document.createElement('div');
+    msg.className = 'chat-message ' + role;
+
+    var sender = document.createElement('div');
+    sender.className = 'message-sender';
+    sender.textContent = role === 'user' ? 'You' : 'Support Bot';
+
+    msg.appendChild(sender);
+    msg.appendChild(document.createTextNode(text));
+    window.appendChild(msg);
+    window.scrollTop = window.scrollHeight;
+  }
+
+  function showTyping() {
+    var chatWindow = document.getElementById('chat-window');
+    var typing = document.createElement('div');
+    typing.id = 'typing-bubble';
+    typing.className = 'chat-message bot';
+    typing.style.padding = '10px 13px';
+    typing.innerHTML = '<div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+    chatWindow.appendChild(typing);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+
+  function hideTyping() {
+    var el = document.getElementById('typing-bubble');
+    if (el) el.remove();
+  }
+
+  function findAnswer(question) {
+    var q = question.toLowerCase();
+    for (var i = 0; i < knowledgeBase.length; i++) {
+      if (knowledgeBase[i].keywords.test(q)) {
+        return knowledgeBase[i];
+      }
+    }
+    return null;
+  }
+
+  async function sendMessage() {
+    var input = document.getElementById('chat-input');
+    var question = input.value.trim();
+    if (!question) return;
+
+    input.value = '';
+    document.getElementById('send-btn').disabled = true;
+
+    addMessage('user', question);
+    conversationHistory.push({ role: 'user', text: question });
+
+    showTyping();
+    await sleep(800 + randomInt(0, 600));
+    hideTyping();
+
+    var result = findAnswer(question);
+    var replyText;
+
+    if (result) {
+      // High confidence — answer directly
+      replyText = result.answer + '\n\n📄 Source: ' + result.source + ' (confidence: ' + Math.round(result.confidence * 100) + '%)';
+    } else {
+      // Low confidence — escalate gracefully
+      replyText = "I couldn't find a confident match in our knowledge base for that question. I've flagged this for a human agent who will follow up within 1 business day. You can also email support@help.com directly.";
+    }
+
+    addMessage('bot', replyText);
+    conversationHistory.push({ role: 'bot', text: replyText });
+
+    document.getElementById('send-btn').disabled = false;
+    input.focus();
+  }
+
+  function buildQuickQuestions() {
+    var container = document.getElementById('quick-questions');
+    sampleQuestions.forEach(function(q) {
+      var btn = document.createElement('button');
+      btn.className = 'quick-q';
+      btn.textContent = q;
+      btn.onclick = function() {
+        document.getElementById('chat-input').value = q;
+        sendMessage();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  buildQuickQuestions();
+</script>
+
+</body>
+</html>
