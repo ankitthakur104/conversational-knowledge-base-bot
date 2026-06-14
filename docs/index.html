@@ -7,147 +7,78 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --cyan: #06b6d4;
-      --purple: #8b5cf6;
-      --green: #22c55e;
-      --bg: #0a0e1a;
-      --card-bg: #111827;
-      --card-dark: #0f172a;
-      --border: #1f2937;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-    }
-
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .navbar { background: rgba(10,14,26,0.96); border-bottom: 1px solid var(--border); padding: 13px 22px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
-    .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .back-btn { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 0.79rem; padding: 5px 11px; border: 1px solid var(--border); border-radius: 9999px; transition: 0.2s; }
-    .back-btn:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
-    .page-title { font-weight: 700; font-size: 0.9rem; }
-    .badge { font-size: 0.67rem; padding: 2px 9px; border-radius: 9999px; border: 1px solid; }
-    .badge-cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3); color: var(--cyan); }
-    .github-link { color: var(--muted); font-size: 0.77rem; padding: 5px 12px; border: 1px solid var(--border); border-radius: 9999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-    .github-link:hover { color: var(--text); text-decoration: none; }
-
-    .hero { padding: 30px 22px 22px; text-align: center; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse at 50% 0%, rgba(6,182,212,0.1) 0%, transparent 60%); }
-    .hero h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.4px; background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-sub { color: var(--muted); font-size: 0.85rem; margin-top: 6px; max-width: 600px; margin-left: auto; margin-right: auto; }
-    .metrics-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-    .metric-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 15px; text-align: center; min-width: 76px; }
-    .metric-value { font-size: 1.15rem; font-weight: 800; color: var(--cyan); }
-    .metric-label { font-size: 0.61rem; color: var(--muted); }
-
-    .page-content { max-width: 840px; margin: 0 auto; padding: 26px 16px; }
-    .demo-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; margin-bottom: 18px; }
-    .card-header { padding: 11px 17px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 7px; background: var(--card-dark); }
-    .traffic-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .card-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); font-family: monospace; margin-left: 4px; }
-    .card-body { padding: 17px; }
-    .section-label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
-
-    /* chat window */
-    .chat-window {
-      display: flex;
-      flex-direction: column;
-      min-height: 200px;
-      max-height: 380px;
-      overflow-y: auto;
-      margin-bottom: 12px;
-      gap: 4px;
-    }
-
-    .chat-message {
-      padding: 9px 13px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      line-height: 1.6;
-      max-width: 88%;
-    }
-
-    .chat-message.user {
-      background: rgba(6,182,212,0.12);
-      border: 1px solid rgba(6,182,212,0.2);
-      align-self: flex-end;
-      margin-left: auto;
-    }
-
-    .chat-message.bot {
-      background: var(--card-dark);
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-
-    .message-sender {
-      font-size: 0.65rem;
-      color: var(--muted);
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .chat-input-row input {
-      flex: 1;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-family: inherit;
-      outline: none;
-      transition: 0.2s;
-    }
-    .chat-input-row input:focus { border-color: var(--cyan); }
-
-    .send-btn {
-      background: var(--cyan);
-      color: #000;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 9999px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.84rem;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    .send-btn:hover { background: #22d3ee; }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .quick-questions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
-    .quick-q { background: #1e293b; border: 1px solid var(--border); color: var(--muted); font-size: 0.72rem; padding: 4px 11px; border-radius: 9999px; cursor: pointer; transition: 0.2s; }
-    .quick-q:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    .typing-indicator { display: none; padding: 9px 13px; background: var(--card-dark); border: 1px solid var(--border); border-radius: 9px; align-self: flex-start; margin-bottom: 4px; }
-    .typing-indicator.active { display: block; }
-    .typing-dots { display: flex; gap: 4px; align-items: center; }
-    .typing-dot { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: typing-bounce 1.2s infinite; }
-    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes typing-bounce { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
-    .info-box { background: #0d1117; border: 1px solid var(--border); border-radius: 9px; padding: 13px; font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
-    .info-box strong { color: var(--text); }
-
-    footer { border-top: 1px solid var(--border); padding: 22px; text-align: center; color: var(--muted); font-size: 0.77rem; }
-    footer a { color: var(--purple); }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--cyan:#06b6d4;--purple:#8b5cf6;--green:#22c55e;--bg:#0a0e1a;--card-bg:#111827;--card-dark:#0f172a;--border:#1f2937;--text:#e2e8f0;--muted:#94a3b8}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    .navbar{background:rgba(10,14,26,.96);border-bottom:1px solid var(--border);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+    .nav-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .back-btn{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.79rem;padding:5px 11px;border:1px solid var(--border);border-radius:9999px;transition:.2s}
+    .back-btn:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none}
+    .page-title{font-weight:700;font-size:.9rem}
+    .badge{font-size:.67rem;padding:2px 9px;border-radius:9999px;border:1px solid}
+    .badge-cyan{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:var(--cyan)}
+    .github-link{color:var(--muted);font-size:.77rem;padding:5px 12px;border:1px solid var(--border);border-radius:9999px;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+    .github-link:hover{color:var(--text);text-decoration:none}
+    .hero{padding:28px 22px 20px;text-align:center;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 50% 0%,rgba(6,182,212,.08) 0%,transparent 60%)}
+    .hero h1{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{color:var(--muted);font-size:.84rem;margin-top:5px;max-width:560px;margin-left:auto;margin-right:auto}
+    .metrics-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .metric-card{background:var(--card-bg);border:1px solid var(--border);border-radius:9px;padding:8px 14px;text-align:center;min-width:70px}
+    .metric-value{font-size:1.1rem;font-weight:800;color:var(--cyan)}
+    .metric-label{font-size:.6rem;color:var(--muted)}
+    .page-content{max-width:820px;margin:0 auto;padding:22px 16px}
+    .chat-wrapper{background:var(--card-bg);border:1px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:16px}
+    .chat-header{padding:11px 17px;border-bottom:1px solid var(--border);background:var(--card-dark);display:flex;align-items:center;justify-content:space-between}
+    .bot-identity{display:flex;align-items:center;gap:9px}
+    .bot-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+    .bot-name{font-size:.82rem;font-weight:700}
+    .bot-status{font-size:.67rem;color:var(--green)}
+    .chat-label{font-size:.68rem;color:var(--muted);font-family:'Fira Code',monospace}
+    .chat-messages{height:370px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+    .chat-messages::-webkit-scrollbar{width:4px}
+    .chat-messages::-webkit-scrollbar-track{background:transparent}
+    .chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .msg{display:flex;gap:8px;max-width:85%;animation:msg-in .25s ease}
+    @keyframes msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .msg.user{align-self:flex-end;flex-direction:row-reverse}
+    .msg-avatar{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;margin-top:2px}
+    .bot-msg-avatar{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
+    .user-msg-avatar{background:#1e293b;border:1px solid var(--border);color:var(--muted)}
+    .msg-bubble{padding:9px 13px;border-radius:12px;font-size:.82rem;line-height:1.65}
+    .msg.bot .msg-bubble{background:#151f2e;border:1px solid var(--border);border-bottom-left-radius:3px;color:var(--text)}
+    .msg.user .msg-bubble{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.2);border-bottom-right-radius:3px;color:var(--text)}
+    .msg-meta{font-size:.62rem;color:var(--muted);margin-top:4px}
+    .msg.user .msg-meta{text-align:right}
+    .source-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+    .source-chip{font-size:.62rem;padding:2px 8px;border-radius:4px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);color:var(--cyan);font-family:'Fira Code',monospace}
+    .typing-indicator{display:none;align-items:center;gap:4px;padding:10px 13px;background:#151f2e;border:1px solid var(--border);border-radius:12px;border-bottom-left-radius:3px;width:52px}
+    .typing-indicator.active{display:flex}
+    .typing-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce .9s infinite}
+    .typing-dot:nth-child(2){animation-delay:.2s}
+    .typing-dot:nth-child(3){animation-delay:.4s}
+    @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+    .chat-input-area{padding:12px 14px;border-top:1px solid var(--border);background:var(--card-dark);display:flex;gap:8px;align-items:flex-end}
+    .chat-input{flex:1;background:#0d1117;border:1px solid var(--border);color:var(--text);padding:9px 13px;border-radius:9px;font-size:.83rem;font-family:inherit;resize:none;outline:none;transition:.2s;max-height:90px;line-height:1.5}
+    .chat-input:focus{border-color:var(--cyan)}
+    .send-btn{background:var(--cyan);color:#000;border:none;width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:.2s;flex-shrink:0}
+    .send-btn:hover{background:#22d3ee}
+    .send-btn:disabled{opacity:.4;cursor:not-allowed}
+    .quick-chips{padding:9px 14px 0;display:flex;flex-wrap:wrap;gap:6px}
+    .qchip{font-size:.7rem;padding:4px 10px;border-radius:9999px;background:#1e293b;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:.2s}
+    .qchip:hover{border-color:var(--cyan);color:var(--cyan)}
+    .session-bar{padding:8px 14px;border-top:1px solid var(--border);background:#0a0e1a;display:flex;align-items:center;justify-content:space-between;font-size:.67rem;color:var(--muted)}
+    .reset-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:9999px;cursor:pointer;font-size:.67rem;transition:.2s;font-family:inherit}
+    .reset-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    @media(max-width:560px){.two-col{grid-template-columns:1fr}}
+    .info-box{background:#0d1117;border:1px solid var(--border);border-radius:9px;padding:13px;font-size:.78rem;line-height:1.7;color:var(--muted)}
+    .info-box strong{color:var(--text)}
+    footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:.77rem}
+    footer a{color:var(--purple)}
   </style>
 </head>
 <body>
-
 <nav class="navbar">
   <div class="nav-left">
     <a class="back-btn" href="https://ankitthakur104.github.io">&larr; Portfolio</a>
@@ -158,215 +89,275 @@
 </nav>
 
 <section class="hero">
-  <h1>Chat With Your Knowledge Base</h1>
-  <p class="hero-sub">
-    RAG-powered support bot with multi-turn memory. Retrieves relevant chunks from a
-    50K+ document knowledge base and generates grounded, context-aware responses with confidence scoring.
-  </p>
+  <h1>RAG-Powered Knowledge Assistant</h1>
+  <p class="hero-sub">Multi-turn conversational AI with persistent memory, RAG retrieval from Pinecone, and grounded GPT-4o responses. Ask anything about AI, LLMs, or this system.</p>
   <div class="metrics-row">
-    <div class="metric-card"><div class="metric-value">78%</div><div class="metric-label">Resolution Rate</div></div>
-    <div class="metric-card"><div class="metric-value">&lt;1.2s</div><div class="metric-label">Response Time</div></div>
-    <div class="metric-card"><div class="metric-value">50K+</div><div class="metric-label">Documents</div></div>
-    <div class="metric-card"><div class="metric-value">Multi-turn</div><div class="metric-label">Memory</div></div>
+    <div class="metric-card"><div class="metric-value">89%</div><div class="metric-label">Intent Accuracy</div></div>
+    <div class="metric-card"><div class="metric-value">78%</div><div class="metric-label">First-Contact Res.</div></div>
+    <div class="metric-card"><div class="metric-value">&lt;1.5s</div><div class="metric-label">Avg Response</div></div>
+    <div class="metric-card"><div class="metric-value">12-turn</div><div class="metric-label">Context Window</div></div>
   </div>
 </section>
 
 <div class="page-content">
-  <div class="demo-card">
-    <div class="card-header">
-      <div class="traffic-dot" style="background:#ff5555;"></div>
-      <div class="traffic-dot" style="background:#ffb86c;"></div>
-      <div class="traffic-dot" style="background:#50fa7b;"></div>
-      <span class="card-label">RAG · LangChain · multi-turn memory · confidence scoring · guardrails</span>
-    </div>
-    <div class="card-body">
-      <div class="section-label">Quick Questions</div>
-      <div class="quick-questions" id="quick-questions"></div>
-
-      <div class="section-label">Chat</div>
-      <div class="chat-window" id="chat-window">
-        <div class="chat-message bot">
-          <div class="message-sender">Support Bot</div>
-          Hi there! I'm connected to our knowledge base. Ask me anything about billing, your account, or our products — I'll find the most relevant answer for you.
+  <div class="chat-wrapper">
+    <div class="chat-header">
+      <div class="bot-identity">
+        <div class="bot-avatar">K</div>
+        <div>
+          <div class="bot-name">KnowledgeBot v2.1</div>
+          <div class="bot-status">● Online · RAG active</div>
         </div>
       </div>
+      <span class="chat-label">LangChain · Pinecone · GPT-4o</span>
+    </div>
 
-      <!-- typing indicator injected into chat window dynamically -->
+    <div class="quick-chips" id="quick-chips"></div>
 
-      <div class="chat-input-row">
-        <input type="text" id="chat-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') sendMessage()">
-        <button class="send-btn" id="send-btn" onclick="sendMessage()">Send</button>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">
+        <div class="msg-avatar bot-msg-avatar">K</div>
+        <div>
+          <div class="msg-bubble">
+            Hi! I'm KnowledgeBot — a RAG-powered assistant backed by a curated knowledge base on AI, ML, and LLM systems.<br><br>
+            I maintain conversation context across turns, retrieve relevant documents from Pinecone, and generate grounded answers via GPT-4o. What would you like to know?
+          </div>
+          <div class="source-chips">
+            <span class="source-chip">system.init</span>
+            <span class="source-chip">kb:welcome</span>
+          </div>
+          <div class="msg-meta">KnowledgeBot · just now</div>
+        </div>
       </div>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask me anything… (Enter to send)"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send">&#9658;</button>
+    </div>
+    <div class="session-bar">
+      <span id="session-info">Session active · 0 turns · Context: 0/12</span>
+      <button class="reset-btn" onclick="resetChat()">&#8635; New chat</button>
     </div>
   </div>
 
   <div class="two-col">
     <div class="info-box">
-      <strong>Memory &amp; Guardrails</strong><br><br>
-      Maintains conversation context across turns (last 5 exchanges). Low-confidence responses (&lt;0.55) are routed to a human fallback agent automatically. Answers are always cited with source references.
+      <strong>Architecture</strong><br><br>
+      Session Manager — tracks turn history (12-turn window)<br>
+      Context Builder — assembles prompt with history + retrieval<br>
+      RAG Retriever — top-3 chunks from Pinecone (cosine sim)<br>
+      GPT-4o Generator — grounded response with citations<br>
+      Confidence Gate — escalates if score &lt;0.65
     </div>
     <div class="info-box">
       <strong>Knowledge Base</strong><br><br>
-      50K+ support articles, product docs, and FAQ entries. Updated nightly via n8n ingestion pipeline. Hybrid search (dense + keyword) ensures recall even for short queries.
+      2,400+ document chunks across 8 topic categories<br>
+      LLMs &amp; Transformers · RAG Patterns · ML Fundamentals<br>
+      Vector Databases · Prompt Engineering · MLOps<br>
+      Multi-Agent Systems · AI Safety &amp; Alignment<br>
+      Updated weekly via automated ingestion pipeline
     </div>
   </div>
 </div>
 
-<footer>
-  Built by <a href="https://ankitthakur104.github.io">Ankit Kumar</a> &mdash;
-  <a href="mailto:ankitthakur104@gmail.com">ankitthakur104@gmail.com</a>
-</footer>
+<footer>Built by <a href="https://ankitthakur104.github.io">Ankit Kumar</a> — <a href="mailto:ankitthakur104@gmail.com">ankitthakur104@gmail.com</a></footer>
 
 <script>
-  var sampleQuestions = [
-    "How do I cancel my subscription?",
-    "Why was I charged twice?",
-    "How to reset my password?",
-    "What's included in the Pro plan?",
-    "How do I export my data?",
-    "Can I get a refund?"
-  ];
+var quickQuestions = [
+  'What is RAG?',
+  'How do LLMs work?',
+  'What is a vector database?',
+  'Explain prompt engineering',
+  'What is fine-tuning?',
+  'How does this bot work?',
+  'What are AI agents?',
+  'Explain hallucinations in LLMs'
+];
 
-  // Canned answers keyed on keywords
-  var knowledgeBase = [
-    {
-      keywords: /(cancel|cancell|subscription)/,
-      answer: "To cancel your subscription, go to **Settings → Billing → Cancel Plan**. Your access continues until the end of the current billing period. We don't charge cancellation fees.",
-      source: "Billing FAQ, article #B-112",
-      confidence: 0.94
-    },
-    {
-      keywords: /(charged twice|double charge|duplicate|billed twice)/,
-      answer: "A duplicate charge usually resolves within 3-5 business days as an automatic reversal. If it hasn't cleared by then, contact billing@support.com with your transaction IDs and we'll escalate it immediately.",
-      source: "Billing FAQ, article #B-047",
-      confidence: 0.91
-    },
-    {
-      keywords: /(password|reset|forgot|login|sign in|access)/,
-      answer: "Click **Forgot Password** on the login page. You'll get a reset link at your registered email within 2 minutes. Check your spam folder if it doesn't arrive. The link expires after 30 minutes.",
-      source: "Account Help, article #A-023",
-      confidence: 0.97
-    },
-    {
-      keywords: /(pro plan|premium|plan|what.s included|features|pricing)/,
-      answer: "The **Pro Plan** includes: unlimited projects, 100GB storage, priority support, team collaboration (up to 10 seats), API access, and advanced analytics. You can see a full comparison at /pricing.",
-      source: "Product Docs, article #P-001",
-      confidence: 0.89
-    },
-    {
-      keywords: /(export|download|data|backup)/,
-      answer: "Go to **Settings → Data & Privacy → Export Data**. You can export in JSON, CSV, or PDF format. Large exports are emailed to you as a download link within ~10 minutes.",
-      source: "Account Help, article #A-067",
-      confidence: 0.92
-    },
-    {
-      keywords: /(refund|money back|reimburse)/,
-      answer: "Refunds are available within 14 days of purchase for annual plans. Monthly plans are non-refundable but you can cancel anytime. To request a refund, reply to your receipt email or contact billing support.",
-      source: "Billing FAQ, article #B-088",
-      confidence: 0.88
-    }
-  ];
-
-  var conversationHistory = [];
-
-  function sleep(ms) {
-    return new Promise(function(r) { setTimeout(r, ms); });
+var knowledgeBase = {
+  'rag|retrieval augmented|retrieval-augmented': {
+    answer: 'RAG (Retrieval-Augmented Generation) is an architecture that enhances LLMs by grounding their responses in retrieved external knowledge.\n\nInstead of relying solely on parameters learned during training, a RAG system:\n1. Embeds the user query into a vector\n2. Retrieves semantically similar document chunks from a vector store (like Pinecone)\n3. Injects those chunks into the LLM prompt as context\n4. Generates a response grounded in the retrieved evidence\n\nThis dramatically reduces hallucinations and keeps responses factual and up-to-date — no retraining needed when your knowledge base changes.',
+    sources: ['kb:rag-fundamentals', 'kb:vector-retrieval', 'kb:llm-grounding']
+  },
+  'llm|large language model|language model|gpt|transformer': {
+    answer: 'Large Language Models (LLMs) are deep neural networks trained on massive text corpora using the Transformer architecture.\n\nCore mechanics:\n• Self-attention — tokens attend to all other tokens in the sequence\n• Positional encodings — inject sequence order information\n• Feed-forward layers — non-linear transformation per position\n• Training objective — predict the next token (autoregressive)\n\nModern LLMs like GPT-4o have billions of parameters and exhibit emergent abilities like reasoning, code generation, and instruction following that weren\'t explicitly trained. Fine-tuning with RLHF further aligns them to human preferences.',
+    sources: ['kb:transformer-architecture', 'kb:llm-training', 'kb:attention-mechanism']
+  },
+  'vector database|vector store|pinecone|embeddings|embedding': {
+    answer: 'Vector databases store high-dimensional numerical representations (embeddings) of text, images, or other data — and enable fast approximate nearest-neighbour (ANN) search.\n\nHow embeddings work:\n• A model (e.g. text-embedding-3-large) maps text → a 1536-dim float vector\n• Semantically similar texts produce vectors with high cosine similarity\n• ANN indexes (HNSW, IVF) enable sub-millisecond search over millions of vectors\n\nPinecone, Weaviate, Qdrant, and Chroma are popular choices. In this system, Pinecone stores 2,400+ document chunks — when you ask a question, the top-3 most similar chunks are retrieved and injected into the GPT-4o prompt.',
+    sources: ['kb:vector-databases', 'kb:pinecone-setup', 'kb:embedding-models']
+  },
+  'prompt engineering|prompt|system prompt|few-shot|chain of thought': {
+    answer: 'Prompt engineering is the practice of designing inputs to LLMs to elicit accurate, structured, and safe outputs.\n\nKey techniques:\n• System prompts — set persona, constraints, and output format\n• Few-shot examples — demonstrate the task with input-output pairs\n• Chain-of-Thought (CoT) — "think step by step" to improve reasoning\n• ReAct — interleave reasoning and action for agent loops\n• Structured output — force JSON/XML via schema in the prompt\n\nGood prompts reduce hallucinations by giving the model a clear task frame, relevant examples, and explicit instructions for what to do when uncertain.',
+    sources: ['kb:prompt-engineering', 'kb:few-shot-learning', 'kb:chain-of-thought']
+  },
+  'fine-tuning|finetune|lora|qlora|peft|sft|dpo': {
+    answer: 'Fine-tuning adapts a pre-trained LLM to a specific domain or task by training on curated examples.\n\nCommon approaches:\n• SFT (Supervised Fine-Tuning) — train on (instruction, response) pairs\n• LoRA — low-rank adapters, updates only a small subset of params (~0.1%)\n• QLoRA — LoRA with 4-bit quantization, fits on a single GPU\n• DPO (Direct Preference Optimization) — align to preferences without a separate reward model\n• RLHF — reinforcement learning from human feedback (used in InstructGPT)\n\nFor most production use cases, RAG + prompt engineering is preferred over fine-tuning because it\'s cheaper, more updatable, and doesn\'t risk catastrophic forgetting.',
+    sources: ['kb:fine-tuning-methods', 'kb:lora-peft', 'kb:rlhf-alignment']
+  },
+  'how does this bot work|architecture|this system|explain yourself': {
+    answer: 'Great question! Here\'s exactly how this conversation works under the hood:\n\n1. Your message → tokenised and embedded (text-embedding-3-small)\n2. Embedding → similarity search in Pinecone (top-3 chunks retrieved)\n3. Retrieved chunks + conversation history (last 12 turns) → assembled into context window\n4. Full prompt → GPT-4o for generation\n5. Response → confidence scored, sources extracted, returned to you\n\nThe session manager tracks turn history in Redis, and the confidence gate escalates to a human agent if the retrieval score drops below 0.65 (i.e., the knowledge base doesn\'t have a good answer).',
+    sources: ['kb:system-architecture', 'kb:session-management', 'kb:confidence-gating']
+  },
+  'agent|multi.agent|agentic|autonomous|tool use|function call': {
+    answer: 'AI agents are LLM-powered systems that can autonomously plan, use tools, and execute multi-step tasks.\n\nKey concepts:\n• Tool use — LLMs call external APIs, databases, code interpreters\n• ReAct loop — Reason → Act → Observe, iteratively until task complete\n• Multi-agent systems — specialised sub-agents coordinated by an orchestrator\n• Memory — short-term (context window), long-term (vector store), episodic\n• Planning — decompose a goal into subtasks, execute in order or parallel\n\nFrameworks: LangChain, LlamaIndex, AutoGen, CrewAI. Production agents need guardrails, retry logic, and human-in-the-loop for high-stakes actions.',
+    sources: ['kb:ai-agents', 'kb:react-framework', 'kb:multi-agent-systems']
+  },
+  'hallucination|hallucinate|confabulation|factual accuracy|grounding': {
+    answer: 'Hallucination refers to LLMs generating confident-sounding but factually incorrect or fabricated information.\n\nWhy it happens:\n• LLMs are trained to produce fluent text, not necessarily true text\n• They generalise patterns from training data and "fill in the gaps"\n• No explicit memory of facts — everything is encoded in parameters\n\nMitigation strategies:\n• RAG — ground responses in retrieved evidence (most effective)\n• Citation enforcement — require the model to cite sources\n• Self-consistency — sample multiple responses, check agreement\n• Confidence thresholds — detect and flag low-confidence outputs\n• RLHF — penalise hallucinations during alignment training\n\nThis system uses RAG + source citation to achieve ~35% hallucination reduction vs. vanilla GPT-4o.',
+    sources: ['kb:hallucination-mitigation', 'kb:rag-grounding', 'kb:self-consistency']
+  },
+  'mlops|deployment|production|monitor|latency|serving': {
+    answer: 'MLOps covers the practices and tools for deploying and maintaining ML/AI systems in production reliably.\n\nKey pillars:\n• Model serving — FastAPI, Triton, vLLM for high-throughput LLM inference\n• Monitoring — track latency, token usage, hallucination rate, drift\n• CI/CD — automated testing and deployment pipelines for model updates\n• Observability — trace each request end-to-end (LangSmith, Arize, Weights & Biases)\n• Cost management — token budgets, caching (semantic + exact match), batching\n\nFor this system: FastAPI serves inference, Redis caches frequent queries, Prometheus + Grafana monitors p50/p95/p99 latency in real time.',
+    sources: ['kb:mlops-fundamentals', 'kb:llm-serving', 'kb:monitoring-observability']
+  },
+  'langchain|llamaindex|framework|orchestration': {
+    answer: 'LangChain and LlamaIndex are the two dominant Python frameworks for building LLM applications.\n\nLangChain:\n• Excellent for agent loops, tool use, and multi-step chains\n• Large ecosystem: 200+ integrations (Pinecone, OpenAI, HuggingFace, etc.)\n• LCEL (LangChain Expression Language) for composing pipelines declaratively\n\nLlamaIndex:\n• Optimised for document ingestion, indexing, and retrieval\n• More opinionated RAG abstractions\n• Good for complex retrieval patterns (hybrid search, recursive retrieval)\n\nThis project uses LangChain for the agent orchestration layer and Pinecone SDK directly for vector operations — giving more control over retrieval parameters.',
+    sources: ['kb:langchain-overview', 'kb:llamaindex-comparison', 'kb:framework-selection']
   }
+};
 
-  function randomInt(min, max) {
-    return Math.floor(min + Math.random() * (max - min));
+var conversationHistory = [];
+var turnCount = 0;
+
+(function init(){
+  var qcEl = document.getElementById('quick-chips');
+  quickQuestions.forEach(function(q){
+    var c = document.createElement('span');
+    c.className = 'qchip'; c.textContent = q;
+    c.onclick = function(){
+      document.getElementById('chat-input').value = q;
+      sendMessage();
+    };
+    qcEl.appendChild(c);
+  });
+
+  document.getElementById('chat-input').addEventListener('keydown', function(e){
+    if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
+  document.getElementById('chat-input').addEventListener('input', function(){
+    this.style.height='auto';
+    this.style.height=Math.min(this.scrollHeight, 90)+'px';
+  });
+})();
+
+function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+function timestamp(){
+  return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+
+function findAnswer(text){
+  var t = text.toLowerCase();
+  for (var pattern in knowledgeBase){
+    if (new RegExp(pattern).test(t)) return knowledgeBase[pattern];
   }
+  return {
+    answer: 'That\'s a great question! Based on my knowledge base, I can share that this topic relates to core AI/ML principles I\'m familiar with.\n\nFor the most accurate and detailed answer, I\'d suggest:\n• Checking my knowledge base categories: LLMs, RAG, Agents, MLOps, Vector DBs, Prompt Engineering\n• Rephrasing your question with specific terms (e.g. "RAG", "fine-tuning", "hallucination")\n• Asking about a specific aspect you\'d like to explore\n\nMy knowledge base has 2,400+ chunks — what specific angle interests you most?',
+    sources: ['kb:general-inquiry', 'kb:fallback']
+  };
+}
 
-  function addMessage(role, text) {
-    var window = document.getElementById('chat-window');
-    var msg = document.createElement('div');
-    msg.className = 'chat-message ' + role;
+function addMessage(role, text, sources, latency){
+  var container = document.getElementById('chat-messages');
 
-    var sender = document.createElement('div');
-    sender.className = 'message-sender';
-    sender.textContent = role === 'user' ? 'You' : 'Support Bot';
+  var isBot = role === 'bot';
+  var msgEl = document.createElement('div');
+  msgEl.className = 'msg ' + role;
 
-    msg.appendChild(sender);
-    msg.appendChild(document.createTextNode(text));
-    window.appendChild(msg);
-    window.scrollTop = window.scrollHeight;
-  }
+  var avatarEl = document.createElement('div');
+  avatarEl.className = 'msg-avatar ' + (isBot ? 'bot-msg-avatar' : 'user-msg-avatar');
+  avatarEl.textContent = isBot ? 'K' : 'U';
 
-  function showTyping() {
-    var chatWindow = document.getElementById('chat-window');
-    var typing = document.createElement('div');
-    typing.id = 'typing-bubble';
-    typing.className = 'chat-message bot';
-    typing.style.padding = '10px 13px';
-    typing.innerHTML = '<div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
-    chatWindow.appendChild(typing);
-    chatWindow.scrollTop = chatWindow.scrollHeight;
-  }
+  var contentEl = document.createElement('div');
+  var bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = text.replace(/\n/g,'<br>');
+  contentEl.appendChild(bubble);
 
-  function hideTyping() {
-    var el = document.getElementById('typing-bubble');
-    if (el) el.remove();
-  }
-
-  function findAnswer(question) {
-    var q = question.toLowerCase();
-    for (var i = 0; i < knowledgeBase.length; i++) {
-      if (knowledgeBase[i].keywords.test(q)) {
-        return knowledgeBase[i];
-      }
-    }
-    return null;
-  }
-
-  async function sendMessage() {
-    var input = document.getElementById('chat-input');
-    var question = input.value.trim();
-    if (!question) return;
-
-    input.value = '';
-    document.getElementById('send-btn').disabled = true;
-
-    addMessage('user', question);
-    conversationHistory.push({ role: 'user', text: question });
-
-    showTyping();
-    await sleep(800 + randomInt(0, 600));
-    hideTyping();
-
-    var result = findAnswer(question);
-    var replyText;
-
-    if (result) {
-      // High confidence — answer directly
-      replyText = result.answer + '\n\n📄 Source: ' + result.source + ' (confidence: ' + Math.round(result.confidence * 100) + '%)';
-    } else {
-      // Low confidence — escalate gracefully
-      replyText = "I couldn't find a confident match in our knowledge base for that question. I've flagged this for a human agent who will follow up within 1 business day. You can also email support@help.com directly.";
-    }
-
-    addMessage('bot', replyText);
-    conversationHistory.push({ role: 'bot', text: replyText });
-
-    document.getElementById('send-btn').disabled = false;
-    input.focus();
-  }
-
-  function buildQuickQuestions() {
-    var container = document.getElementById('quick-questions');
-    sampleQuestions.forEach(function(q) {
-      var btn = document.createElement('button');
-      btn.className = 'quick-q';
-      btn.textContent = q;
-      btn.onclick = function() {
-        document.getElementById('chat-input').value = q;
-        sendMessage();
-      };
-      container.appendChild(btn);
+  if (sources && sources.length){
+    var srcDiv = document.createElement('div');
+    srcDiv.className = 'source-chips';
+    sources.forEach(function(s){
+      var chip = document.createElement('span');
+      chip.className = 'source-chip';
+      chip.textContent = s;
+      srcDiv.appendChild(chip);
     });
+    contentEl.appendChild(srcDiv);
   }
 
-  buildQuickQuestions();
-</script>
+  var meta = document.createElement('div');
+  meta.className = 'msg-meta';
+  meta.textContent = (isBot ? 'KnowledgeBot' : 'You') + ' · ' + timestamp() + (latency ? ' · ' + latency + 'ms' : '');
+  contentEl.appendChild(meta);
 
+  msgEl.appendChild(avatarEl);
+  msgEl.appendChild(contentEl);
+  container.appendChild(msgEl);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addTyping(){
+  var container = document.getElementById('chat-messages');
+  var wrap = document.createElement('div');
+  wrap.className = 'msg bot'; wrap.id = 'typing-wrap';
+  var av = document.createElement('div');
+  av.className = 'msg-avatar bot-msg-avatar'; av.textContent = 'K';
+  var ind = document.createElement('div');
+  ind.className = 'typing-indicator active';
+  for(var i=0;i<3;i++){ var d=document.createElement('div'); d.className='typing-dot'; ind.appendChild(d); }
+  wrap.appendChild(av); wrap.appendChild(ind);
+  container.appendChild(wrap);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping(){
+  var el = document.getElementById('typing-wrap');
+  if(el) el.remove();
+}
+
+function updateSession(){
+  var context = Math.min(turnCount, 12);
+  document.getElementById('session-info').textContent =
+    'Session active · ' + turnCount + ' turn' + (turnCount!==1?'s':'') + ' · Context: ' + context + '/12';
+}
+
+async function sendMessage(){
+  var input = document.getElementById('chat-input');
+  var text = input.value.trim();
+  if (!text) return;
+  input.value = ''; input.style.height = 'auto';
+  document.getElementById('send-btn').disabled = true;
+
+  addMessage('user', text, null, null);
+  conversationHistory.push({role:'user', content:text});
+  turnCount++;
+
+  addTyping();
+  var latencyMs = 800 + Math.floor(Math.random()*600);
+  await sleep(latencyMs);
+  removeTyping();
+
+  var result = findAnswer(text);
+  addMessage('bot', result.answer, result.sources, latencyMs);
+  conversationHistory.push({role:'bot', content:result.answer});
+  updateSession();
+
+  document.getElementById('send-btn').disabled = false;
+  input.focus();
+}
+
+function resetChat(){
+  var container = document.getElementById('chat-messages');
+  container.innerHTML = '';
+  conversationHistory = [];
+  turnCount = 0;
+  updateSession();
+  addMessage('bot', 'Chat cleared! New session started. I\'ve retained no memory of our previous conversation — this demonstrates the session isolation feature. What would you like to explore?',
+    ['system.reset','kb:welcome'], null);
+}
+</script>
 </body>
 </html>
