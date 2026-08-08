@@ -1,339 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enterprise Agentic Knowledge Assistant — Ankit Kumar</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#08050f;--card:#110a20;--card2:#160d2a;--border:#2d1a50;--border2:#3d2468;--text:#f1f5f9;--muted:#6b7280;--dim:#9ca3af;--blue:#a78bfa;--purple:#8b5cf6;--cyan:#c084fc;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--orange:#f97316}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column}
-code,pre,kbd{font-family:'Fira Code',monospace}
-
-.topbar{background:#0a0d14;border-bottom:1px solid var(--border);padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
-.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
-.badge-live{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green);background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:3px 10px}
-.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.topbar-links{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}
-.topbar-links a{color:var(--dim);text-decoration:none;transition:color .2s}.topbar-links a:hover{color:var(--text)}
-
-.tech-bar{background:#090c14;border-bottom:1px solid var(--border);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tech-pill{font-size:11px;padding:3px 10px;border-radius:12px;font-family:'Fira Code',monospace}
-.tp-blue{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);color:var(--blue)}
-.tp-purple{background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);color:var(--purple)}
-.tp-green{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:var(--green)}
-.tp-cyan{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);color:var(--cyan)}
-
-.layout{flex:1;display:grid;grid-template-columns:290px 1fr 270px;overflow:hidden;height:calc(100vh - 108px)}
-.panel{background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-.panel-header{padding:12px 16px;border-bottom:1px solid var(--border);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.panel-body{overflow-y:auto;flex:1;padding:12px}
-
-.preset-query{padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:8px;transition:all .2s;font-size:12px;line-height:1.4}
-.preset-query:hover,.preset-query.active{border-color:var(--blue);background:rgba(59,130,246,.06)}
-.pq-label{font-size:10px;color:var(--blue);font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
-.pq-text{color:var(--dim)}
-
-.memory-entry{padding:8px 10px;border-left:2px solid var(--purple);background:rgba(139,92,246,.04);border-radius:0 6px 6px 0;margin-bottom:6px;font-size:11px;color:var(--dim);line-height:1.4}
-.memory-label{font-size:10px;color:var(--purple);font-weight:600;margin-bottom:2px}
-
-.chat-area{display:flex;flex-direction:column;overflow:hidden}
-.chat-header{padding:12px 20px;border-bottom:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:space-between}
-.chat-title{font-size:13px;font-weight:600}
-.chat-meta{font-size:11px;color:var(--muted);margin-top:2px}
-.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
-.chat-input-row{padding:12px 20px;border-top:1px solid var(--border);background:var(--card);display:flex;gap:10px;align-items:flex-end}
-.chat-input{flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;resize:none;min-height:42px;max-height:120px;line-height:1.5;transition:border-color .2s}
-.chat-input:focus{outline:none;border-color:var(--blue)}
-.send-btn{padding:10px 18px;background:var(--blue);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
-.send-btn:hover{opacity:.85}.send-btn:disabled{opacity:.4;cursor:not-allowed}
-
-.msg{display:flex;flex-direction:column;gap:4px}
-.msg.user{align-items:flex-end}.msg.assistant{align-items:flex-start}
-.msg-bubble{max-width:88%;padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.65}
-.msg.user .msg-bubble{background:var(--blue);color:#fff;border-radius:12px 12px 2px 12px}
-.msg.assistant .msg-bubble{background:var(--card2);border:1px solid var(--border);border-radius:12px 12px 12px 2px;color:var(--text)}
-.msg-time{font-size:10px;color:var(--muted)}
-.sources-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.source-chip{font-size:10px;padding:3px 8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:4px;color:var(--blue);font-family:'Fira Code',monospace}
-.conf-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--muted)}
-.conf-bar-wrap{width:80px;height:4px;background:rgba(255,255,255,.08);border-radius:2px}
-.conf-bar{height:100%;border-radius:2px;background:var(--green)}
-.typing-indicator{display:flex;gap:4px;align-items:center;padding:12px 16px;background:var(--card2);border:1px solid var(--border);border-radius:12px;width:fit-content}
-.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typingDot 1.2s infinite}
-.typing-dot:nth-child(2){animation-delay:.2s}.typing-dot:nth-child(3){animation-delay:.4s}
-@keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-
-.trace-panel{background:var(--card);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-.trace-step{padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-size:11px;transition:all .3s}
-.trace-step.done{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.04)}
-.trace-step.running{border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.06);animation:tPulse 1s infinite}
-.trace-step.pending{opacity:.35}
-@keyframes tPulse{0%,100%{border-color:rgba(59,130,246,.5)}50%{border-color:rgba(59,130,246,1)}}
-.trace-name{font-weight:600;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
-.trace-detail{color:var(--muted);line-height:1.4;font-size:10px;font-family:'Fira Code',monospace}
-.trace-time{font-family:'Fira Code',monospace;color:var(--green);font-size:10px;white-space:nowrap}
-.spin{display:inline-block;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.check{color:var(--green)}
-
-.eval-section{padding:12px;border-top:1px solid var(--border)}
-.eval-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;font-weight:600}
-.eval-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px}
-.eval-metric{color:var(--dim)}
-.eval-val{font-family:'Fira Code',monospace;font-weight:600;font-size:11px}
-.eval-bar-wrap{width:40px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-left:6px}
-.eval-bar{height:100%;border-radius:2px;transition:width .8s ease}
-
-.mem-section{padding:12px;border-top:1px solid var(--border)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="A grounded enterprise knowledge assistant.">
+  <title>Atlas — Enterprise Knowledge Assistant</title>
+  <style>
+    :root{--bg:#090b16;--panel:rgba(18,22,41,.78);--line:rgba(167,180,255,.14);--text:#f5f7ff;--muted:#9ca5c5;--accent:#8d7dff;--cyan:#57dcff;--success:#75e3ac;--danger:#ff9a9a}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    body:before,body:after{content:"";position:fixed;border-radius:999px;filter:blur(90px);pointer-events:none;z-index:-1}body:before{width:460px;height:460px;background:rgba(101,86,255,.18);top:-180px;left:-150px}body:after{width:380px;height:380px;background:rgba(31,185,230,.12);right:-130px;bottom:-180px}
+    button,input,textarea{font:inherit}.shell{max-width:1450px;margin:auto;padding:24px;min-height:100vh}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#aa83ff,#4ee4ff);display:grid;place-items:center;color:#11132a;font-weight:900;font-size:18px;box-shadow:0 10px 30px rgba(104,91,255,.35)}.brand h1{font-size:15px;margin:0;letter-spacing:-.02em}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.status{display:flex;align-items:center;gap:7px;color:#baeacb;font-size:12px;padding:8px 11px;border:1px solid rgba(117,227,172,.2);background:rgba(117,227,172,.07);border-radius:999px}.dot{width:7px;height:7px;background:var(--success);border-radius:99px;box-shadow:0 0 12px var(--success)}
+    .grid{display:grid;grid-template-columns:270px minmax(0,1fr) 285px;gap:16px}.card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.16)}.sidebar,.inspector{padding:17px;height:calc(100vh - 115px);min-height:620px;overflow:auto}.eyebrow{margin:0 0 12px;color:var(--cyan);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.small{color:var(--muted);font-size:12px;margin:0}.queries{display:grid;gap:8px;margin-top:15px}.query{width:100%;text-align:left;color:#dce1ff;background:rgba(255,255,255,.025);border:1px solid transparent;border-radius:12px;padding:11px;cursor:pointer;transition:.2s}.query:hover,.query:focus-visible{border-color:rgba(141,125,255,.6);background:rgba(141,125,255,.09);outline:none}.query b{display:block;font-size:10px;text-transform:uppercase;color:#a99fff;letter-spacing:.08em;margin-bottom:3px}.query span{font-size:12px;line-height:1.35}
+    .chat{height:calc(100vh - 115px);min-height:620px;display:flex;flex-direction:column;overflow:hidden}.chat-head{padding:19px 20px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.chat-head h2{font-size:16px;margin:0}.chat-head p{margin:3px 0 0;font-size:12px;color:var(--muted)}.clear{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 10px;cursor:pointer}.clear:hover{color:var(--text);border-color:#7781be}.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:16px}.welcome{max-width:620px;padding:19px;border:1px solid rgba(141,125,255,.25);background:linear-gradient(135deg,rgba(141,125,255,.16),rgba(84,213,255,.05));border-radius:16px}.welcome h3{margin:0 0 7px;font-size:18px}.welcome p{color:#c5cbe6;margin:0}.message{display:flex;flex-direction:column;gap:5px;max-width:85%}.message.user{align-self:flex-end;align-items:flex-end}.bubble{padding:12px 14px;border-radius:14px;background:#20264a;color:#f9faff;white-space:pre-wrap}.assistant .bubble{background:rgba(255,255,255,.045);border:1px solid var(--line)}.message time{font-size:10px;color:var(--muted)}.sources{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.source{padding:4px 7px;border-radius:6px;font-size:10px;color:#b9dfff;background:rgba(87,220,255,.08);border:1px solid rgba(87,220,255,.18)}.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px}.composer textarea{flex:1;resize:none;min-height:44px;max-height:120px;border-radius:12px;padding:12px;background:rgba(3,5,14,.5);border:1px solid var(--line);color:var(--text);outline:none}.composer textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(141,125,255,.13)}.send{align-self:flex-end;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#9d84ff,#52d7fa);color:#111329;font-weight:800;cursor:pointer}.send:disabled{opacity:.55;cursor:wait}
+    .metric{padding:13px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metric-top{display:flex;justify-content:space-between;gap:12px;font-size:12px}.metric span{color:var(--muted)}.metric b{color:#dfe4ff}.bar{height:5px;background:rgba(255,255,255,.07);border-radius:99px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8877ff,#55dcff);width:0;transition:width .5s}.trace{margin-top:20px}.trace-item{position:relative;border-left:1px solid rgba(141,125,255,.35);padding:0 0 14px 16px;color:var(--muted);font-size:12px}.trace-item:before{content:"";position:absolute;width:7px;height:7px;border-radius:99px;background:#5c668d;left:-4px;top:5px}.trace-item.active{color:#e3e7ff}.trace-item.active:before{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.trace-item.done:before{background:var(--success)}.notice{color:var(--danger);font-size:12px;padding:0 22px 12px}.hidden{display:none}
+    @media (max-width:1050px){.grid{grid-template-columns:230px minmax(0,1fr)}.inspector{display:none}}@media (max-width:720px){.shell{padding:14px}.topbar{margin-bottom:14px}.topbar .status{display:none}.grid{display:block}.sidebar{display:none}.chat{height:calc(100vh - 95px);min-height:560px}.chat-head{padding:15px}.messages{padding:15px}.message{max-width:94%}.composer{padding:10px}.send{padding:12px}.brand p{display:none}}
+  </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="logo">
-    <div class="logo-icon">🧠</div>
-    Enterprise Agentic Knowledge Assistant
-  </div>
-  <div class="topbar-links">
-    <span style="color:var(--dim)">Ankit Kumar</span>
-    <a href="https://ankitthakur104.github.io" target="_blank">Portfolio</a>
-    <a href="mailto:ankitthakur104@gmail.com">ankitthakur104@gmail.com</a>
-    <div class="badge-live"><div class="pulse"></div>Live Demo</div>
-  </div>
-</div>
-
-<div class="tech-bar">
-  <span class="tech-pill tp-blue">Python</span>
-  <span class="tech-pill tp-purple">LangGraph</span>
-  <span class="tech-pill tp-purple">MCP</span>
-  <span class="tech-pill tp-blue">OpenAI API</span>
-  <span class="tech-pill tp-cyan">Pinecone</span>
-  <span class="tech-pill tp-green">FastAPI</span>
-  <span class="tech-pill tp-cyan">Hybrid Search</span>
-  <span class="tech-pill tp-blue">Reranking</span>
-  <span class="tech-pill tp-purple">Persistent Memory</span>
-</div>
-
-<div class="layout">
-  <!-- Preset Queries + Memory -->
-  <div class="panel">
-    <div class="panel-header">📚 Knowledge Queries</div>
-    <div class="panel-body" id="preset-list"></div>
-    <div class="mem-section">
-      <div class="eval-label">🧠 Persistent Memory</div>
-      <div id="memory-list"></div>
-    </div>
-  </div>
-
-  <!-- Chat -->
-  <div class="chat-area">
-    <div class="chat-header">
-      <div>
-        <div class="chat-title">Enterprise Knowledge Assistant</div>
-        <div class="chat-meta">LangGraph · MCP Tools · Pinecone Hybrid Search · Turn <span id="turn-count">1</span></div>
-      </div>
-      <button onclick="clearChat()" style="font-size:11px;padding:5px 12px;background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:6px;cursor:pointer">Clear</button>
-    </div>
-    <div class="chat-messages" id="chat-messages">
-      <div class="msg assistant">
-        <div class="msg-bubble">
-          👋 Hello! I'm your <strong>Enterprise Knowledge Assistant</strong>. I search across your internal knowledge base — HR policies, engineering docs, financial plans, and compliance guidelines.<br><br>
-          I use <strong>hybrid semantic search</strong> (dense + sparse) with cross-encoder reranking and MCP-compatible tools for accurate, grounded answers with persistent memory across turns.<br><br>
-          Select a query on the left or type your own question below.
-        </div>
-        <div class="msg-time">Ready · LangGraph pipeline active</div>
-      </div>
-    </div>
-    <div class="chat-input-row">
-      <textarea class="chat-input" id="chat-input" placeholder="Ask anything about your enterprise knowledge base..." rows="1" onkeydown="handleKey(event)"></textarea>
-      <button class="send-btn" id="send-btn" onclick="sendMessage()">Ask →</button>
-    </div>
-  </div>
-
-  <!-- Agent Trace + Eval -->
-  <div class="trace-panel">
-    <div class="panel-header">🤖 Agent Execution Trace</div>
-    <div class="panel-body" id="trace-body">
-      <div style="font-size:11px;color:var(--muted);text-align:center;padding:30px 10px;line-height:1.6">Send a query to watch the LangGraph pipeline execute in real time</div>
-    </div>
-    <div class="eval-section">
-      <div class="eval-label">📊 RAGAS Evaluation</div>
-      <div class="eval-row"><span class="eval-metric">Retrieval Recall</span><div style="display:flex;align-items:center"><span class="eval-val" style="color:var(--green)" id="m-recall">—</span><div class="eval-bar-wrap"><div class="eval-bar" id="b-recall" style="width:0%;background:var(--green)"></div></div></div></div>
-      <div class="eval-row"><span class="eval-metric">Answer Relevance</span><div style="display:flex;align-items:center"><span class="eval-val" style="color:var(--blue)" id="m-relevance">—</span><div class="eval-bar-wrap"><div class="eval-bar" id="b-relevance" style="width:0%;background:var(--blue)"></div></div></div></div>
-      <div class="eval-row"><span class="eval-metric">Faithfulness</span><div style="display:flex;align-items:center"><span class="eval-val" style="color:var(--purple)" id="m-faithful">—</span><div class="eval-bar-wrap"><div class="eval-bar" id="b-faithful" style="width:0%;background:var(--purple)"></div></div></div></div>
-      <div class="eval-row"><span class="eval-metric">Latency</span><span class="eval-val" style="color:var(--amber)" id="m-latency">—</span></div>
-    </div>
-  </div>
-</div>
-
-<script>
-var QUERIES = [
-  "What is the company's remote work policy and equipment reimbursement limit?",
-  "What is our Q4 revenue target and current attainment against plan?",
-  "How do we handle database migrations in our CI/CD pipeline?",
-  "What are the steps for onboarding a new engineer and which tools do they need access to?",
-  "What are our GDPR data retention requirements for customer records?",
-  "What is the incident response SLA and who is the on-call escalation path?"
-];
-var QUERY_LABELS = ["HR Policy","Finance","Engineering","Onboarding","Compliance","Security"];
-
-var ANSWERS = [
-  {text:"According to the <strong>Remote Work Policy (v3.2, Oct 2024)</strong>:<br><br><strong>Eligibility:</strong> All full-time employees after 90-day onboarding. Engineers may work fully remote with manager approval.<br><br><strong>Equipment Allowance:</strong> $1,500 one-time home office setup. Annual refresh: $500/year for peripherals.<br><br><strong>Internet:</strong> Up to $80/month reimbursement with ISP receipt via Expensify.<br><br><strong>Co-working:</strong> Pre-approved spaces up to $200/month for engineers in cities without an office.",sources:["HR Policy Handbook v3.2","Remote Work Guidelines 2024","Finance — Expense Policy"],confidence:0.94,chunks:4},
-  {text:"From the <strong>Finance Planning Dashboard (Q4 2024)</strong>:<br><br><strong>Q4 Revenue Target:</strong> $12.4M (annual plan: $44.2M)<br><strong>Current Attainment:</strong> $9.8M at Week 10 — <strong>79% to plan</strong><br><strong>Projection:</strong> $11.9M at current run-rate (96% of plan)<br><br>3 enterprise deals worth $2.1M are in final negotiation. SMB segment tracking at 68% — sales leadership has initiated pipeline acceleration program with 14 additional BDR outreaches/day.",sources:["Q4 2024 Business Review","Finance Planning Model","Sales Pipeline Report"],confidence:0.91,chunks:5},
-  {text:"From the <strong>Engineering Handbook — Database &amp; Migrations (Section 6.3)</strong>:<br><br><strong>Migration Process:</strong><br>1. Write migration using Alembic (Python) or Flyway (Java)<br>2. PR must include migration + rollback file<br>3. CI runs <code>alembic check</code> — PR blocked on schema drift<br>4. Staging auto-runs migrations pre-deploy<br>5. Production: maintenance window Sat 02:00–04:00 UTC via Argo CD hook<br><br><strong>Zero-downtime rule:</strong> Migrations must be backward-compatible for 2 release cycles. Dropping columns requires 3 separate releases.",sources:["Engineering Handbook v2.1","CI/CD Runbook","Database Team Guidelines"],confidence:0.96,chunks:6},
-  {text:"From <strong>People Ops — Engineering Onboarding Checklist (2024)</strong>:<br><br><strong>Week 1 — Access:</strong><br>• GitHub org invite (IT via ticket)<br>• AWS IAM role (Access Request form)<br>• Datadog, PagerDuty, Linear — auto-provisioned<br>• Slack: #engineering, #deployments, #incidents<br><br><strong>Dev Setup:</strong> Clone <code>eng-setup</code> repo → run <code>./scripts/bootstrap.sh</code> → provisions Docker env, seeds dev DB, installs pre-commit hooks.<br><br><strong>Week 2:</strong> Starter issue labeled <code>good-first-issue</code>. PR reviewed by buddy engineer.",sources:["Engineering Onboarding Checklist","IT Access Guide","People Ops Handbook"],confidence:0.93,chunks:7},
-  {text:"From <strong>Legal &amp; Compliance — GDPR Data Governance Policy (v2.0, Aug 2024)</strong>:<br><br><strong>Customer PII Retention:</strong><br>• Active customers: contract duration + 3 years post-contract<br>• Inactive/churned: 2 years from last login → pseudonymization<br>• Payment records: 7 years (financial regulation overrides GDPR)<br>• Support logs: 1 year post-resolution<br><br><strong>Right to Erasure:</strong> Fulfilled within 30 days via GDPR Request queue in Linear (Data Platform team).<br><br><strong>Data Residency:</strong> EU customer data must remain in eu-west-1 (Dublin). Cross-region replication prohibited.",sources:["GDPR Data Governance Policy v2.0","Legal — Data Retention Schedule","DPO Guidelines 2024"],confidence:0.97,chunks:5},
-  {text:"From <strong>Engineering — Incident Response Runbook (v4.1)</strong>:<br><br><table style='font-size:11px;width:100%;border-collapse:collapse;margin-bottom:10px'><tr style='color:var(--muted)'><td style='padding:3px 6px'>Severity</td><td style='padding:3px 6px'>Response</td><td style='padding:3px 6px'>Resolution</td></tr><tr><td style='padding:3px 6px'>P0 (Total outage)</td><td style='padding:3px 6px;color:var(--red)'>5 min</td><td style='padding:3px 6px'>2 hours</td></tr><tr><td style='padding:3px 6px'>P1 (Critical)</td><td style='padding:3px 6px;color:var(--amber)'>15 min</td><td style='padding:3px 6px'>4 hours</td></tr><tr><td style='padding:3px 6px'>P2 (Partial)</td><td style='padding:3px 6px;color:var(--green)'>30 min</td><td style='padding:3px 6px'>8 hours</td></tr></table><strong>Escalation:</strong> Primary on-call → Secondary → VPE (P0/P1 after 30min) → CTO (P0 after 45min). IC role rotates across engineering leads.",sources:["Incident Response Runbook v4.1","PagerDuty Escalation Policy","Status Page Guide"],confidence:0.95,chunks:6}
-];
-
-var AGENT_STEPS = [
-  {icon:"📋",name:"Query Understanding",detail:"Intent classification + entity extraction",time:"0.18s"},
-  {icon:"🔍",name:"Hybrid Retrieval",detail:"Dense (Pinecone) + sparse (BM25) → 20 candidates",time:"0.31s"},
-  {icon:"📊",name:"Cross-encoder Reranking",detail:"Top 5 chunks selected from 20 candidates",time:"0.14s"},
-  {icon:"🔧",name:"MCP Tool Calls",detail:"KB lookup, metadata filter, access check",time:"0.09s"},
-  {icon:"🧠",name:"Context Assembly",detail:"Long-context retrieval + memory injection",time:"0.06s"},
-  {icon:"✍️",name:"Generation (GPT-4o)",detail:"Structured output with source grounding",time:"0.52s"},
-  {icon:"📏",name:"RAGAS Evaluation",detail:"Faithfulness + relevance scoring",time:"0.11s"}
-];
-
-var selectedIdx = 0;
-var turnCount = 1;
-var isRunning = false;
-var memories = ["Session started — awaiting first query"];
-
-function init() {
-  var presetList = document.getElementById('preset-list');
-  presetList.innerHTML = '';
-  for (var i = 0; i < QUERIES.length; i++) {
-    var div = document.createElement('div');
-    div.className = 'preset-query' + (i === 0 ? ' active' : '');
-    div.setAttribute('data-idx', i);
-    div.innerHTML = '<div class="pq-label">' + QUERY_LABELS[i] + '</div><div class="pq-text">' + QUERIES[i] + '</div>';
-    div.onclick = (function(idx) { return function() { selectQuery(idx); }; })(i);
-    presetList.appendChild(div);
-  }
-  renderMemory();
-}
-
-function renderMemory() {
-  document.getElementById('memory-list').innerHTML = memories.map(function(m) {
-    return '<div class="memory-entry"><div class="memory-label">Memory</div>' + m + '</div>';
-  }).join('');
-}
-
-function selectQuery(idx) {
-  selectedIdx = idx;
-  document.querySelectorAll('.preset-query').forEach(function(el, i) { el.classList.toggle('active', i === idx); });
-  document.getElementById('chat-input').value = QUERIES[idx];
-}
-
-function handleKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-}
-
-function clearChat() {
-  var msgs = document.getElementById('chat-messages');
-  msgs.innerHTML = '<div class="msg assistant"><div class="msg-bubble">Chat cleared. Ask a new question to continue.</div></div>';
-  turnCount = 1;
-  document.getElementById('turn-count').textContent = 1;
-  resetTrace();
-  memories = ["Chat cleared — new session"];
-  renderMemory();
-}
-
-function resetTrace() {
-  document.getElementById('trace-body').innerHTML = '<div style="font-size:11px;color:var(--muted);text-align:center;padding:30px 10px;line-height:1.6">Send a query to watch the LangGraph pipeline execute in real time</div>';
-  ['m-recall','m-relevance','m-faithful','m-latency'].forEach(function(id) { document.getElementById(id).textContent = '—'; });
-  ['b-recall','b-relevance','b-faithful'].forEach(function(id) { document.getElementById(id).style.width = '0%'; });
-}
-
-function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
-
-async function sendMessage() {
-  if (isRunning) return;
-  var input = document.getElementById('chat-input');
-  var query = input.value.trim();
-  if (!query) return;
-
-  var idx = QUERIES.indexOf(query);
-  var answer = ANSWERS[idx >= 0 ? idx : Math.floor(Math.random() * ANSWERS.length)];
-
-  isRunning = true;
-  input.value = '';
-  document.getElementById('send-btn').disabled = true;
-  var msgs = document.getElementById('chat-messages');
-
-  var userDiv = document.createElement('div');
-  userDiv.className = 'msg user';
-  userDiv.innerHTML = '<div class="msg-bubble">' + query + '</div><div class="msg-time">Turn ' + turnCount + '</div>';
-  msgs.appendChild(userDiv);
-
-  var typingDiv = document.createElement('div');
-  typingDiv.className = 'msg assistant';
-  typingDiv.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
-  msgs.appendChild(typingDiv);
-  msgs.scrollTop = msgs.scrollHeight;
-
-  await runTrace(answer);
-  typingDiv.remove();
-
-  var sourcesHTML = answer.sources.map(function(s) { return '<span class="source-chip">' + s + '</span>'; }).join('');
-  var ansDiv = document.createElement('div');
-  ansDiv.className = 'msg assistant';
-  ansDiv.innerHTML = '<div class="msg-bubble">' + answer.text +
-    '<div class="sources-row">' + sourcesHTML + '</div>' +
-    '<div class="conf-row">Confidence: <strong style="color:var(--green)">' + (answer.confidence*100).toFixed(0) + '%</strong> &nbsp;·&nbsp; ' + answer.chunks + ' chunks retrieved <div class="conf-bar-wrap"><div class="conf-bar" style="width:' + (answer.confidence*100) + '%"></div></div></div>' +
-    '</div><div class="msg-time">Turn ' + turnCount + ' · ' + answer.sources.length + ' sources retrieved</div>';
-  msgs.appendChild(ansDiv);
-  msgs.scrollTop = msgs.scrollHeight;
-
-  memories.push('Turn ' + turnCount + ': "' + query.slice(0, 45) + (query.length > 45 ? '…' : '') + '"');
-  if (memories.length > 5) memories.shift();
-  renderMemory();
-
-  turnCount++;
-  document.getElementById('turn-count').textContent = turnCount;
-  isRunning = false;
-  document.getElementById('send-btn').disabled = false;
-}
-
-async function runTrace(answer) {
-  var traceBody = document.getElementById('trace-body');
-  traceBody.innerHTML = '';
-  for (var i = 0; i < AGENT_STEPS.length; i++) {
-    var s = AGENT_STEPS[i];
-    var div = document.createElement('div');
-    div.className = 'trace-step pending';
-    div.id = 'ts-' + i;
-    div.innerHTML = '<div class="trace-name"><span>' + s.icon + ' ' + s.name + '</span><span id="ts-st-' + i + '"></span></div><div class="trace-detail">' + s.detail + '</div>';
-    traceBody.appendChild(div);
-  }
-
-  var delays = [200, 340, 250, 180, 140, 560, 220];
-  var start = Date.now();
-  for (var i = 0; i < AGENT_STEPS.length; i++) {
-    document.getElementById('ts-' + i).className = 'trace-step running';
-    document.getElementById('ts-st-' + i).innerHTML = '<span class="spin">⟳</span>';
-    await sleep(delays[i]);
-    document.getElementById('ts-' + i).className = 'trace-step done';
-    document.getElementById('ts-st-' + i).innerHTML = '<span class="check">✓</span> <span class="trace-time">' + AGENT_STEPS[i].time + '</span>';
-  }
-
-  var total = ((Date.now() - start) / 1000).toFixed(2);
-  document.getElementById('m-recall').textContent = '94.2%';
-  document.getElementById('m-relevance').textContent = (answer.confidence * 100).toFixed(0) + '%';
-  document.getElementById('m-faithful').textContent = '91.7%';
-  document.getElementById('m-latency').textContent = total + 's';
-  document.getElementById('b-recall').style.width = '94%';
-  document.getElementById('b-relevance').style.width = (answer.confidence * 100) + '%';
-  document.getElementById('b-faithful').style.width = '92%';
-}
-
-init();
-selectQuery(0);
-</script>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><div class="brandmark">A</div><div><h1>Atlas Knowledge</h1><p>Grounded answers for internal teams</p></div></div><div class="status"><i class="dot"></i><span id="api-status">Checking API…</span></div></header>
+    <section class="grid">
+      <aside class="sidebar card"><p class="eyebrow">Suggested questions</p><p class="small">Use a prompt below or ask in your own words.</p><div class="queries" id="queries"></div></aside>
+      <section class="chat card" aria-label="Knowledge assistant chat"><header class="chat-head"><div><h2>Ask the knowledge base</h2><p>Answers cite the documents used.</p></div><button class="clear" id="clear" type="button">Clear chat</button></header><div class="messages" id="messages"><div class="welcome"><h3>Welcome back.</h3><p>I retrieve relevant policy and operational documents before I answer. If the knowledge base does not contain the answer, I’ll say so.</p></div></div><p class="notice hidden" id="notice" role="alert"></p><form class="composer" id="composer"><textarea id="message" aria-label="Your question" placeholder="Ask about policy, onboarding, security, or finance…" maxlength="2000" rows="1"></textarea><button class="send" id="send" type="submit">Send ↗</button></form></section>
+      <aside class="inspector card"><p class="eyebrow">Answer quality</p><div class="metric"><div class="metric-top"><span>Grounding confidence</span><b id="confidence">—</b></div><div class="bar"><i id="confidence-bar"></i></div></div><div class="metric"><div class="metric-top"><span>Response time</span><b id="latency">—</b></div></div><div class="trace"><p class="eyebrow">Request trace</p><div id="trace"><div class="trace-item">Waiting for your question</div></div></div></aside>
+    </section>
+  </main>
+  <script>
+    // Set window.KB_API_URL to your deployed API origin before this script on GitHub Pages.
+    const API_BASE = (window.KB_API_URL || '').replace(/\/$/, '');
+    const sessionId = localStorage.getItem('atlas-session-id') || crypto.randomUUID();
+    localStorage.setItem('atlas-session-id', sessionId);
+    const prompts = [
+      ['People', 'What is the remote-work equipment allowance?'],
+      ['Engineering', 'How should we safely run a database migration?'],
+      ['Security', 'What is the P0 incident escalation path?'],
+      ['Compliance', 'How long are support logs retained?'],
+      ['Finance', 'What is the Q4 revenue target?']
+    ];
+    const $ = id => document.getElementById(id);
+    const messages = $('messages'), input = $('message'), send = $('send'), notice = $('notice');
+    function setTrace(steps, active = -1) { $('trace').replaceChildren(...steps.map((step, index) => { const el = document.createElement('div'); el.className = 'trace-item ' + (index < active ? 'done' : index === active ? 'active' : ''); el.textContent = step; return el; })); }
+    function addMessage(role, text, sources = []) { const row = document.createElement('article'); row.className = 'message ' + role; const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text; row.append(bubble); if (sources.length) { const sourceRow = document.createElement('div'); sourceRow.className = 'sources'; sources.forEach(source => { const chip = document.createElement('span'); chip.className = 'source'; chip.textContent = source.title; sourceRow.append(chip); }); row.append(sourceRow); } const time = document.createElement('time'); time.textContent = role === 'user' ? 'You' : 'Atlas'; row.append(time); messages.append(row); messages.scrollTop = messages.scrollHeight; }
+    function setNotice(text = '') { notice.textContent = text; notice.classList.toggle('hidden', !text); }
+    prompts.forEach(([label, text]) => { const button = document.createElement('button'); button.className = 'query'; button.type = 'button'; button.innerHTML = `<b>${label}</b><span>${text}</span>`; button.addEventListener('click', () => { input.value = text; input.focus(); }); $('queries').append(button); });
+    async function checkHealth() { try { const response = await fetch(`${API_BASE}/api/health`); if (!response.ok) throw new Error(); const data = await response.json(); $('api-status').textContent = data.llm_configured ? 'API online' : 'API online · local fallback'; } catch { $('api-status').textContent = 'API unavailable'; } }
+    $('composer').addEventListener('submit', async event => { event.preventDefault(); const text = input.value.trim(); if (!text || send.disabled) return; setNotice(); addMessage('user', text); input.value = ''; send.disabled = true; send.textContent = 'Thinking…'; const steps = ['Understanding your question', 'Retrieving relevant documents', 'Grounding the response']; setTrace(steps, 0); try { const response = await fetch(`${API_BASE}/api/chat`, {method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({session_id: sessionId, message: text})}); setTrace(steps, 2); const data = await response.json(); if (!response.ok) throw new Error(data.detail || 'Unable to reach the assistant.'); addMessage('assistant', data.answer, data.sources || []); const percent = Math.round((data.confidence || 0) * 100); $('confidence').textContent = `${percent}%`; $('confidence-bar').style.width = `${percent}%`; $('latency').textContent = `${data.latency_ms} ms`; setTrace(steps, steps.length); } catch (error) { setTrace(['Request could not be completed']); setNotice(error.message || 'Unable to reach the assistant.'); } finally { send.disabled = false; send.textContent = 'Send ↗'; input.focus(); } });
+    $('clear').addEventListener('click', () => { messages.replaceChildren(); $('confidence').textContent = '—'; $('confidence-bar').style.width = '0'; $('latency').textContent = '—'; setTrace(['Waiting for your question']); setNotice(); });
+    checkHealth();
+  </script>
 </body>
 </html>
