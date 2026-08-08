@@ -1,41 +1,37 @@
-# Conversational Knowledge Base Bot
+# Atlas Knowledge Assistant
 
-  A multi-turn conversational AI system built by Ankit Kumar — AI/GenAI Engineer with 3+ years of experience shipping production LLM and RAG applications.
+A portfolio-ready, full-stack knowledge assistant. The frontend asks a FastAPI API for grounded answers, shows the sources used, and keeps a short session history. The backend retrieves from a small example knowledge base and uses OpenAI when an API key is configured.
 
-  ## Overview
-  Context-aware chatbot that maintains conversation history, retrieves relevant knowledge base content via RAG, and delivers accurate, grounded responses across sessions.
+## What is implemented
 
-  ## Features
-  - Multi-turn conversation with persistent memory
-  - RAG-backed knowledge retrieval (Pinecone + OpenAI embeddings)
-  - Context window management for long conversations
-  - Intent routing: FAQ / troubleshooting / escalation
-  - Confidence thresholding with human handoff triggers
-  - FastAPI backend + WebSocket support
-  - Session management and conversation logging
+- Responsive, accessible chat interface with safe DOM rendering
+- `POST /api/chat` with input limits, bounded in-memory sessions, source citations, and a fallback when the knowledge base has no answer
+- Transparent lexical retrieval starter that can later be replaced by Pinecone, pgvector, or another vector store
+- Optional OpenAI generation that is constrained to the retrieved context
+- `GET /api/health` for deployment checks and configurable CORS origins
 
-  ## Architecture
-  ```
-  User → Session Manager → Context Builder → RAG Retriever → GPT-4o → Response
-  ```
+## Run locally
 
-  ## Tech Stack
-  Python · LangChain · OpenAI · Pinecone · FastAPI · Redis · WebSockets
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn main:app --reload --port 8000
+```
 
-  ## Setup
-  ```bash
-  pip install -r requirements.txt
-  cp .env.example .env
-  uvicorn main:app --reload
-  ```
+Open [http://localhost:8000/docs](http://localhost:8000/docs) for the API schema. To serve the frontend locally, in a second terminal run:
 
-  ## Metrics
-  | Metric | Value |
-  |--------|-------|
-  | Intent Accuracy | 89% |
-  | First-Contact Resolution | 78% |
-  | Avg Response Time | <1.5s |
+```bash
+python -m http.server 8080 --directory docs
+```
 
-  ## Contact
-  **Ankit Kumar** · ankitthakur104@gmail.com · [GitHub](https://github.com/ankitthakur104)
-  
+Then set `window.KB_API_URL = "http://localhost:8000"` before `docs/index.html`'s main script, or deploy the frontend and API behind the same origin.
+
+## Deploying GitHub Pages + API
+
+GitHub Pages hosts static files only; it cannot run FastAPI. Keep `docs/` on GitHub Pages and deploy `main.py` to a Python host such as Render, Railway, or Fly.io. Add the Pages URL to `CORS_ORIGINS`, then set `window.KB_API_URL` to the API origin in `docs/index.html`.
+
+## Production next steps
+
+Replace the example documents and lexical retrieval with your document ingestion pipeline and vector store. Add authentication, rate limiting, persistent session storage, observability, and evaluation before exposing internal knowledge to real users.
